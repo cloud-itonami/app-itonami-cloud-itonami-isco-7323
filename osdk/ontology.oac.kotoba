@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7323
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.printfinishingbindingworkshopscheduling.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7323")
+  (:iri-base "https://itonami.cloud/ns/print-finishing-binding-workshop-scheduling#")
+
+  (class :print-finishing-binding-workshop-scheduling/WorkshopSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:print-finishing-binding-workshop-scheduling/DomainGovernedArtifact])
+    (:primary-key :print-finishing-binding-workshop-scheduling/scheduleId)
+    (:required [:print-finishing-binding-workshop-scheduling/scheduleId :print-finishing-binding-workshop-scheduling/workshopName :print-finishing-binding-workshop-scheduling/startDate :print-finishing-binding-workshop-scheduling/endDate :print-finishing-binding-workshop-scheduling/isActive :print-finishing-binding-workshop-scheduling/totalCapacity :print-finishing-binding-workshop-scheduling/auditId])
+    (:invariant "The actor must follow the state-graph pipeline :intake -> :advise -> :govern -> :decide -> :commit with :ok? guard, :escalate? for human-in-")
+    (:meaning "governed-actor"))
+
+  (class :print-finishing-binding-workshop-scheduling/CrewMember
+    (:extends [:kotoba/Resource])
+    (:implements [:print-finishing-binding-workshop-scheduling/DomainGovernedArtifact])
+    (:primary-key :print-finishing-binding-workshop-scheduling/crewId)
+    (:required [:print-finishing-binding-workshop-scheduling/crewId :print-finishing-binding-workshop-scheduling/displayName :print-finishing-binding-workshop-scheduling/roleCode :print-finishing-binding-workshop-scheduling/certificationLevel :print-finishing-binding-workshop-scheduling/hireDate :print-finishing-binding-workshop-scheduling/isAvailable])
+    (:invariant "The advisor must produce a recommendation before the governor evaluates; no decision may bypass the :advise stage.")
+    (:meaning "advisory-node"))
+
+  (class :print-finishing-binding-workshop-scheduling/ProductionJob
+    (:extends [:kotoba/Resource])
+    (:implements [:print-finishing-binding-workshop-scheduling/DomainGovernedArtifact])
+    (:primary-key :print-finishing-binding-workshop-scheduling/jobId)
+    (:required [:print-finishing-binding-workshop-scheduling/jobId :print-finishing-binding-workshop-scheduling/jobTitle :print-finishing-binding-workshop-scheduling/deadline :print-finishing-binding-workshop-scheduling/qualityScore :print-finishing-binding-workshop-scheduling/status :print-finishing-binding-workshop-scheduling/estimatedHours :print-finishing-binding-workshop-scheduling/scheduleId :print-finishing-binding-workshop-scheduling/crewId :print-finishing-binding-workshop-scheduling/decisionId])
+    (:invariant "The governor independently evaluates each decision and may approve, escalate, or hold; it must not be co-located with the actor to preserve")
+    (:meaning "governance-gate"))
+
+  (class :print-finishing-binding-workshop-scheduling/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:print-finishing-binding-workshop-scheduling/DomainGovernedArtifact])
+    (:primary-key :print-finishing-binding-workshop-scheduling/orderId)
+    (:required [:print-finishing-binding-workshop-scheduling/orderId :print-finishing-binding-workshop-scheduling/vendorName :print-finishing-binding-workshop-scheduling/quantity :print-finishing-binding-workshop-scheduling/unitCost :print-finishing-binding-workshop-scheduling/deliveryDate :print-finishing-binding-workshop-scheduling/isFulfilled :print-finishing-binding-workshop-scheduling/jobId])
+    (:invariant "All crew and job records must reference ISCO-08 code 7323 (Print Finishing and Binding Workers) as their occupational taxonomy anchor.")
+    (:meaning "taxonomy-anchor"))
+
+  (class :print-finishing-binding-workshop-scheduling/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:print-finishing-binding-workshop-scheduling/DomainGovernedArtifact])
+    (:primary-key :print-finishing-binding-workshop-scheduling/decisionId)
+    (:required [:print-finishing-binding-workshop-scheduling/decisionId :print-finishing-binding-workshop-scheduling/decisionType :print-finishing-binding-workshop-scheduling/rationale :print-finishing-binding-workshop-scheduling/timestamp :print-finishing-binding-workshop-scheduling/requiresApproval :print-finishing-binding-workshop-scheduling/actorId])
+    (:invariant "Every governor decision and safety audit must be persisted as an immutable ledger entry with timestamp and actor attribution for traceabilit")
+    (:meaning "compliance-record"))
+
+  (class :print-finishing-binding-workshop-scheduling/SafetyAuditRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:print-finishing-binding-workshop-scheduling/DomainGovernedArtifact])
+    (:primary-key :print-finishing-binding-workshop-scheduling/auditId)
+    (:required [:print-finishing-binding-workshop-scheduling/auditId :print-finishing-binding-workshop-scheduling/auditType :print-finishing-binding-workshop-scheduling/findings :print-finishing-binding-workshop-scheduling/severity :print-finishing-binding-workshop-scheduling/auditDate :print-finishing-binding-workshop-scheduling/isResolved])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An audit entry documenting safety inspections, compliance checks, or incident reports within the print-finishing workshop."))
+
+  (relation :print-finishing-binding-workshop-scheduling/scheduleContainsJob
+    (:from :print-finishing-binding-workshop-scheduling/WorkshopSchedule)
+    (:to :print-finishing-binding-workshop-scheduling/ProductionJob)
+    (:foreign-key :print-finishing-binding-workshop-scheduling/scheduleId))
+
+  (relation :print-finishing-binding-workshop-scheduling/crewAssignedToJob
+    (:from :print-finishing-binding-workshop-scheduling/CrewMember)
+    (:to :print-finishing-binding-workshop-scheduling/ProductionJob)
+    (:foreign-key :print-finishing-binding-workshop-scheduling/crewId))
+
+  (relation :print-finishing-binding-workshop-scheduling/jobRequiresSupply
+    (:from :print-finishing-binding-workshop-scheduling/ProductionJob)
+    (:to :print-finishing-binding-workshop-scheduling/SupplyOrder)
+    (:foreign-key :print-finishing-binding-workshop-scheduling/jobId))
+
+  (relation :print-finishing-binding-workshop-scheduling/governorDecidedOnJob
+    (:from :print-finishing-binding-workshop-scheduling/GovernorDecision)
+    (:to :print-finishing-binding-workshop-scheduling/ProductionJob)
+    (:foreign-key :print-finishing-binding-workshop-scheduling/decisionId))
+
+  (relation :print-finishing-binding-workshop-scheduling/auditCoversSchedule
+    (:from :print-finishing-binding-workshop-scheduling/SafetyAuditRecord)
+    (:to :print-finishing-binding-workshop-scheduling/WorkshopSchedule)
+    (:foreign-key :print-finishing-binding-workshop-scheduling/auditId))
+
+  (action :print-finishing-binding-workshop-scheduling/assign-crew-to-job
+    (:target :print-finishing-binding-workshop-scheduling/ProductionJob)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a qualified crew member to a production job, validating certification level and availability before assignment."))
+
+  (action :print-finishing-binding-workshop-scheduling/escalate-governor-decision
+    (:target :print-finishing-binding-workshop-scheduling/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Escalates a governor decision to human-in-the-loop review when the actor pattern triggers an :escalate? condition."))
+
+  (action :print-finishing-binding-workshop-scheduling/fulfill-supply-order
+    (:target :print-finishing-binding-workshop-scheduling/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a supply order as fulfilled and records the actual delivery date and quantity received."))
+
+  (action :print-finishing-binding-workshop-scheduling/complete-production-job
+    (:target :print-finishing-binding-workshop-scheduling/ProductionJob)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a production job as completed, records the quality score, and triggers governor review for commit or hold."))
+
+  (action :print-finishing-binding-workshop-scheduling/log-safety-audit
+    (:target :print-finishing-binding-workshop-scheduling/SafetyAuditRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new safety audit record linked to a workshop schedule, capturing findings and severity for compliance tracking."))
+
+)
