@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionJob } from './ProductionJob.js';
-import type { SafetyAuditRecord } from './SafetyAuditRecord.js';
+import type { Isco7323SchemeEntry } from './Isco7323SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace WorkshopSchedule {
+export namespace Isco7323Receipt {
   export type PropertyKeys =
-    | 'auditId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'endDate'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'scheduleId'
-    | 'startDate'
-    | 'totalCapacity'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'workshopName';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly auditRecords: $SingleLinkAccessor<SafetyAuditRecord>;
-    readonly productionJobs: ProductionJob.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco7323SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AuditId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly auditId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,12 +58,6 @@ export namespace WorkshopSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'EndDate'
-     */
-    readonly endDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -77,27 +70,39 @@ export namespace WorkshopSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduleId'
+     *   display name: 'ReceiptId'
      */
-    readonly scheduleId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'StartDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly startDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalCapacity'
+     *   display name: 'RootCid'
      */
-    readonly totalCapacity: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -113,41 +118,41 @@ export namespace WorkshopSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'WorkshopName'
+     *   display name: 'VerifiedAt'
      */
-    readonly workshopName: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<WorkshopSchedule, WorkshopSchedule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7323Receipt, Isco7323Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WorkshopSchedule.Props = keyof WorkshopSchedule.Props,
-  > = $Osdk.Instance<WorkshopSchedule, OPTIONS, K>;
+    K extends keyof Isco7323Receipt.Props = keyof Isco7323Receipt.Props,
+  > = $Osdk.Instance<Isco7323Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof WorkshopSchedule.Props = keyof WorkshopSchedule.Props,
+    K extends keyof Isco7323Receipt.Props = keyof Isco7323Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface WorkshopSchedule extends $ObjectTypeDefinition {
+export interface Isco7323Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'WorkshopSchedule';
-  primaryKeyApiName: 'scheduleId';
+  apiName: 'Isco7323Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: WorkshopSchedule.ObjectSet;
-    props: WorkshopSchedule.Props;
-    linksType: WorkshopSchedule.Links;
-    strictProps: WorkshopSchedule.StrictProps;
-    requiredProps: 'scheduleId';
-    apiName: 'WorkshopSchedule';
-    description: 'A scheduled production plan for a print-finishing and binding workshop, encompassing job assignments, time windows, and resource allocation.';
-    displayName: 'Workshop Schedule';
+    objectSet: Isco7323Receipt.ObjectSet;
+    props: Isco7323Receipt.Props;
+    linksType: Isco7323Receipt.Links;
+    strictProps: Isco7323Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco7323Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-7323.';
+    displayName: 'ISCO-7323 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface WorkshopSchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditRecords: $ObjectMetadata.Link<SafetyAuditRecord, false>;
-      productionJobs: $ObjectMetadata.Link<ProductionJob, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco7323SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'scheduleId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AuditId'
+       *   display name: 'CanonicalTargetId'
        */
-      auditId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,12 +193,6 @@ export interface WorkshopSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EndDate'
-       */
-      endDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -207,27 +205,39 @@ export interface WorkshopSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduleId'
+       *   display name: 'ReceiptId'
        */
-      scheduleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      startDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalCapacity'
+       *   display name: 'RootCid'
        */
-      totalCapacity: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,25 +253,25 @@ export interface WorkshopSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WorkshopName'
+       *   display name: 'VerifiedAt'
        */
-      workshopName: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.WorkshopSchedule';
+    rid: 'ri.Isco7323Receipt';
     status: 'ACTIVE';
-    titleProperty: 'scheduleId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const WorkshopSchedule = {
+export const Isco7323Receipt = {
   type: 'object',
-  apiName: 'WorkshopSchedule',
+  apiName: 'Isco7323Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'scheduleId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.WorkshopSchedule',
+    rid: 'ri.Isco7323Receipt',
   },
-} satisfies WorkshopSchedule & { internalDoNotUseMetadata: { rid: string } } as WorkshopSchedule;
+} satisfies Isco7323Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco7323Receipt;

@@ -1,10 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WorkshopSchedule } from './WorkshopSchedule.js';
-import type { CrewMember } from './CrewMember.js';
-import type { SupplyOrder } from './SupplyOrder.js';
-import type { GovernorDecision } from './GovernorDecision.js';
+import type { Isco7323ConceptNode } from './Isco7323ConceptNode.js';
+import type { Isco7323Receipt } from './Isco7323Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,32 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProductionJob {
+export namespace Isco7323SchemeEntry {
   export type PropertyKeys =
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
-    | 'crewId'
-    | 'deadline'
-    | 'decisionId'
     | 'egressPermitted'
-    | 'estimatedHours'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jobId'
-    | 'jobTitle'
-    | 'qualityScore'
-    | 'scheduleId'
-    | 'status'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedCrewMembers: $SingleLinkAccessor<CrewMember>;
-    readonly governingDecisions: $SingleLinkAccessor<GovernorDecision>;
-    readonly parentSchedule: $SingleLinkAccessor<WorkshopSchedule>;
-    readonly requiredSupplyOrders: SupplyOrder.ObjectSet;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isco7323ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isco7323Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalParentScheme'
+     */
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,33 +70,9 @@ export namespace ProductionJob {
     /**
      *   property status: active
      *
-     *   display name: 'CrewId'
-     */
-    readonly crewId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Deadline'
-     */
-    readonly deadline: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DecisionId'
-     */
-    readonly decisionId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EstimatedHours'
-     */
-    readonly estimatedHours: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -95,33 +88,33 @@ export namespace ProductionJob {
     /**
      *   property status: active
      *
-     *   display name: 'JobId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jobId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JobTitle'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly jobTitle: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QualityScore'
+     *   display name: 'RevisionLabel'
      */
-    readonly qualityScore: $PropType['double'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScheduleId'
+     *   display name: 'SchemeCode'
      */
-    readonly scheduleId: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'SchemeEntryId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -137,35 +130,35 @@ export namespace ProductionJob {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProductionJob, ProductionJob.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7323SchemeEntry, Isco7323SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionJob.Props = keyof ProductionJob.Props,
-  > = $Osdk.Instance<ProductionJob, OPTIONS, K>;
+    K extends keyof Isco7323SchemeEntry.Props = keyof Isco7323SchemeEntry.Props,
+  > = $Osdk.Instance<Isco7323SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionJob.Props = keyof ProductionJob.Props,
+    K extends keyof Isco7323SchemeEntry.Props = keyof Isco7323SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProductionJob extends $ObjectTypeDefinition {
+export interface Isco7323SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProductionJob';
-  primaryKeyApiName: 'jobId';
+  apiName: 'Isco7323SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProductionJob.ObjectSet;
-    props: ProductionJob.Props;
-    linksType: ProductionJob.Links;
-    strictProps: ProductionJob.StrictProps;
-    requiredProps: 'jobId';
-    apiName: 'ProductionJob';
-    description: 'A discrete print-finishing or binding task assigned to a workshop schedule, tracking progress, quality metrics, and deadlines.';
-    displayName: 'Production Job';
+    objectSet: Isco7323SchemeEntry.ObjectSet;
+    props: Isco7323SchemeEntry.Props;
+    linksType: Isco7323SchemeEntry.Links;
+    strictProps: Isco7323SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isco7323SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISCO-7323).';
+    displayName: 'ISCO-7323 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -173,21 +166,39 @@ export interface ProductionJob extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedCrewMembers: $ObjectMetadata.Link<CrewMember, false>;
-      governingDecisions: $ObjectMetadata.Link<GovernorDecision, false>;
-      parentSchedule: $ObjectMetadata.Link<WorkshopSchedule, false>;
-      requiredSupplyOrders: $ObjectMetadata.Link<SupplyOrder, true>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isco7323ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isco7323Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'jobId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalParentScheme'
+       */
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,33 +208,9 @@ export interface ProductionJob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CrewId'
-       */
-      crewId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Deadline'
-       */
-      deadline: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DecisionId'
-       */
-      decisionId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EstimatedHours'
-       */
-      estimatedHours: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -239,33 +226,33 @@ export interface ProductionJob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JobId'
+       *   display name: 'OntologyVerificationState'
        */
-      jobId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JobTitle'
+       *   display name: 'RepositoryAnchorId'
        */
-      jobTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QualityScore'
+       *   display name: 'RevisionLabel'
        */
-      qualityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScheduleId'
+       *   display name: 'SchemeCode'
        */
-      scheduleId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'SchemeEntryId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -279,21 +266,21 @@ export interface ProductionJob extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ProductionJob';
+    rid: 'ri.Isco7323SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'jobId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProductionJob = {
+export const Isco7323SchemeEntry = {
   type: 'object',
-  apiName: 'ProductionJob',
+  apiName: 'Isco7323SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'jobId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProductionJob',
+    rid: 'ri.Isco7323SchemeEntry',
   },
-} satisfies ProductionJob & { internalDoNotUseMetadata: { rid: string } } as ProductionJob;
+} satisfies Isco7323SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isco7323SchemeEntry;
